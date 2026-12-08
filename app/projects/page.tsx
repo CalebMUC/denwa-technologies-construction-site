@@ -1,11 +1,35 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { Metadata } from "next"
 import { Calendar, MapPin } from "lucide-react"
 import { projects } from "@/lib/data/projects"
+import { JsonLd } from "@/components/json-ld"
+import { site } from "@/lib/site"
+
+export function generateMetadata(): Metadata {
+  const title = "Construction Projects"
+  const description =
+    "View residential, commercial, industrial, infrastructure and landscaping projects by Denwa Innovations in Kenya."
+  return {
+    title,
+    description,
+    alternates: { canonical: "/projects" },
+    openGraph: {
+      title: `${title} | ${site.name}`,
+      description,
+      url: "/projects",
+      siteName: site.name,
+      images: ["/og-default.jpg"],
+      locale: "en_KE",
+      type: "website",
+    },
+  }
+}
 
 export default function ProjectsPage() {
   return (
     <main className="min-h-screen px-4 pb-20 pt-28 sm:px-6 lg:px-8">
+      <JsonLd breadcrumbs={[{ name: "Home", path: "/" }, { name: "Projects", path: "/projects" }]} />
       <div className="mx-auto max-w-7xl">
         <h1 className="mb-4 text-4xl font-bold text-foreground">Construction Projects in Kenya</h1>
         <p className="mb-10 max-w-3xl text-lg text-muted-foreground">

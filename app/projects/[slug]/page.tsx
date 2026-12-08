@@ -1,13 +1,38 @@
 import Image from "next/image"
 import Link from "next/link"
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { Calendar, MapPin } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
 import { projects } from "@/lib/data/projects"
+import { site } from "@/lib/site"
 
 type ProjectPageProps = { params: { slug: string } }
 
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }))
+}
+
+export function generateMetadata({ params }: ProjectPageProps): Metadata {
+  const project = projects.find((item) => item.slug === params.slug)
+  if (!project) return {}
+  const title = project.title
+  const description = project.description
+  const path = `/projects/${project.slug}`
+  return {
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${title} | ${site.name}`,
+      description,
+      url: path,
+      siteName: site.name,
+      images: ["/og-default.jpg"],
+      locale: "en_KE",
+      type: "website",
+    },
+  }
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
@@ -17,6 +42,13 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   return (
     <main className="min-h-screen px-4 pb-20 pt-28 sm:px-6 lg:px-8">
       <article className="mx-auto max-w-6xl">
+        <JsonLd
+          breadcrumbs={[
+            { name: "Home", path: "/" },
+            { name: "Projects", path: "/projects" },
+            { name: project.title, path: `/projects/${project.slug}` },
+          ]}
+        />
         <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted-foreground">
           <Link href="/projects" className="hover:text-foreground">Projects</Link>
           <span aria-hidden="true"> / </span>
