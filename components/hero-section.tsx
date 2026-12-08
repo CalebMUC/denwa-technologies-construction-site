@@ -134,12 +134,15 @@ export function HeroSection() {
             </GetQuoteModal>
 
             <Button
+              asChild
               size="lg"
               variant="outline"
               className="border-2 border-white/30 text-white hover:bg-white/10 bg-white/5 backdrop-blur-sm px-10 py-4 text-base font-semibold rounded-2xl hover:scale-105 transition-all duration-300"
             >
-              <Phone className="mr-3 h-5 w-5" />
-              +254 717 671 843
+              <a href="tel:+254717671843">
+                <Phone className="mr-3 h-5 w-5" />
+                +254 717 671 843
+              </a>
             </Button>
           </motion.div>
 

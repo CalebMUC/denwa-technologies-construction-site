@@ -49,6 +49,7 @@ export function ContactSection() {
         setSubmitStatus({ type: "error", message: result.message })
       }
     } catch (error) {
+      console.error("Contact form submission failed:", error)
       setSubmitStatus({ type: "error", message: "An unexpected error occurred" })
     } finally {
       setIsSubmitting(false)
@@ -86,74 +87,51 @@ export function ContactSection() {
               )}
 
               <form id="contact-form" action={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">First Name *</label>
-                    <Input
-                      name="firstName"
-                      placeholder="John"
-                      className="bg-background border-border"
-                      required
-                      disabled={isSubmitting}
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Last Name *</label>
-                    <Input
-                      name="lastName"
-                      placeholder="Doe"
-                      className="bg-background border-border"
-                      required
-                      disabled={isSubmitting}
-                    />
-                  </div>
+                <div className="absolute -left-[10000px]" aria-hidden="true">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <Input id="website" name="website" tabIndex={-1} autoComplete="off" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Email *</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Name *</label>
+                  <Input
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Your name"
+                    className="bg-background border-border"
+                    required
+                    maxLength={120}
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Email</label>
                   <Input
                     name="email"
                     type="email"
                     placeholder="john@example.com"
                     className="bg-background border-border"
+                    disabled={isSubmitting}
+                  />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-foreground mb-2">Phone *</label>
+                  <Input
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="07XX XXX XXX or +2547XX XXX XXX"
+                    className="bg-background border-border"
                     required
                     disabled={isSubmitting}
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Phone</label>
-                  <Input
-                    name="phone"
-                    type="tel"
-                    placeholder="+254 700 000 000"
-                    className="bg-background border-border"
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Project Location</label>
-                  <Input
-                    name="projectLocation"
-                    placeholder="e.g., Nairobi, Mombasa, Kisumu"
-                    className="bg-background border-border"
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Project Type</label>
-                  <Input
-                    name="projectType"
-                    placeholder="e.g., Residential home, Office building, Warehouse"
-                    className="bg-background border-border"
-                    disabled={isSubmitting}
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-2">Message *</label>
+                  <label className="block text-sm font-medium text-foreground mb-2">Message</label>
                   <Textarea
                     name="message"
                     placeholder="Tell us about your construction project in Kenya..."
                     className="bg-background border-border min-h-[120px]"
-                    required
+                    maxLength={5000}
                     disabled={isSubmitting}
                   />
                 </div>
