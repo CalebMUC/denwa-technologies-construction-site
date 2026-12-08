@@ -9,6 +9,7 @@ import { Phone, Mail, Clock, MessageCircle, CheckCircle, AlertCircle } from "luc
 import { submitContactForm } from "@/app/actions/contact"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { site } from "@/lib/site"
+import { trackClickCall, trackClickWhatsApp, trackGenerateLead } from "@/lib/track"
 
 const contactInfo = [
   {
@@ -50,6 +51,7 @@ export function ContactSection() {
       const result = await submitContactForm(formData)
 
       if (result.success) {
+        if (!result.ignored) trackGenerateLead("contact")
         setSubmitStatus({ type: "success", message: result.message })
         // Reset form after successful submission
         const form = document.getElementById("contact-form") as HTMLFormElement
@@ -173,6 +175,15 @@ export function ContactSection() {
                           target={info.title === "WhatsApp" ? "_blank" : undefined}
                           rel={info.title === "WhatsApp" ? "noopener noreferrer" : undefined}
                           className="text-muted-foreground hover:text-foreground"
+                          onClick={(event) => {
+                            if (info.title === "Phone") trackClickCall()
+                            if (info.title === "WhatsApp") {
+                              trackClickWhatsApp()
+                              event.currentTarget.href = `${info.href}?text=${encodeURIComponent(
+                                `Hello! I'm interested in your construction services. Page: ${window.location.pathname}`,
+                              )}`
+                            }
+                          }}
                         >
                           {info.details}
                         </a>

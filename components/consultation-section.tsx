@@ -7,6 +7,7 @@ import { GetQuoteModal } from "@/components/get-quote-modal"
 import { useState, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { site } from "@/lib/site"
+import { trackClickWhatsApp } from "@/lib/track"
 
 const benefits = [
   {
@@ -351,12 +352,12 @@ export function ConsultationSection() {
                 size="lg"
                 variant="outline"
                 className="border-2 border-orange-500 text-orange-600 hover:bg-orange-50 bg-transparent hover:scale-105 transition-all duration-300 px-8 py-4 text-lg"
-                onClick={() =>
-                  window.open(
-                    "https://wa.me/254700000000?text=Hi, I would like to schedule a free consultation for my construction project.",
-                    "_blank",
-                  )
-                }
+                onClick={() => {
+                  trackClickWhatsApp()
+                  const phone = site.phone.replace(/\D/g, "")
+                  const message = `Hi, I would like to schedule a consultation for my construction project. Page: ${window.location.pathname}`
+                  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
+                }}
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
                 WhatsApp Consultation

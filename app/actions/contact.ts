@@ -28,7 +28,7 @@ export async function submitContactForm(formData: FormData) {
     return { success: false, message: parsed.error.issues[0]?.message ?? "Please check your details." }
   }
   if (parsed.data.website) {
-    return { success: true, message: "Thank you. Your message has been sent." }
+    return { success: true, ignored: true, message: "Thank you. Your message has been sent." }
   }
 
   const data: ContactFormData = parsed.data

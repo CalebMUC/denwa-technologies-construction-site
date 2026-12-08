@@ -5,6 +5,7 @@ import { MapPin, Phone, Mail, Building2 } from "lucide-react"
 import { motion } from "framer-motion"
 import { site } from "@/lib/site"
 import { services } from "@/lib/data/services"
+import { trackClickCall } from "@/lib/track"
 
 const socialLinks = [
   { key: "facebook", href: site.socials.facebook },
@@ -45,7 +46,7 @@ export function Footer() {
               {site.ncaRegistrationNumber && (
                 <p className="text-sm text-gray-300">NCA registration: {site.ncaRegistrationNumber}</p>
               )}
-              <a href={`tel:${site.phone}`} className="flex items-center gap-3 text-sm text-gray-300 hover:text-white">
+              <a href={`tel:${site.phone}`} onClick={trackClickCall} className="flex items-center gap-3 text-sm text-gray-300 hover:text-white">
                 <Phone className="h-4 w-4 flex-shrink-0 text-orange-500" />
                 {site.phoneDisplay}
               </a>

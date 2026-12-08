@@ -7,6 +7,7 @@ import { GetQuoteModal } from "./get-quote-modal"
 import { motion, useAnimation, useInView } from "framer-motion"
 import Image from "next/image"
 import { site, yearsInBusiness } from "@/lib/site"
+import { trackClickCall } from "@/lib/track"
 
 // 🧩 Custom Hook for smooth count-up animation
 function useCountUp(target: number, start: number = 0, duration: number = 2000, trigger: boolean = false) {
@@ -144,7 +145,7 @@ export function HeroSection() {
               variant="outline"
               className="border-2 border-white/30 text-white hover:bg-white/10 bg-white/5 backdrop-blur-sm px-10 py-4 text-base font-semibold rounded-2xl hover:scale-105 transition-all duration-300"
             >
-              <a href="tel:+254717671843">
+              <a href="tel:+254717671843" onClick={trackClickCall}>
                 <Phone className="mr-3 h-5 w-5" />
                 +254 717 671 843
               </a>

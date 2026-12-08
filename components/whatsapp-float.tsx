@@ -2,14 +2,16 @@
 
 import { MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { site } from "@/lib/site"
+import { trackClickWhatsApp } from "@/lib/track"
 
 export function WhatsAppFloat() {
   const handleWhatsAppClick = () => {
-    // Replace with your actual WhatsApp Business number
-    const phoneNumber = "254717671843" // Kenya format
-    const message = "Hello! I'm interested in your construction services."
+    const phoneNumber = site.phone.replace(/\D/g, "")
+    const message = `Hello! I'm interested in your construction services. Page: ${window.location.pathname}`
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`
-    window.open(whatsappUrl, "_blank")
+    trackClickWhatsApp()
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer")
   }
 
   return (

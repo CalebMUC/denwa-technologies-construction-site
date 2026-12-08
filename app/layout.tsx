@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
+import { GoogleAnalytics } from '@next/third-parties/google'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { WhatsAppFloat } from '@/components/whatsapp-float'
@@ -54,6 +55,9 @@ export default function RootLayout({
         <Footer />
         <WhatsAppFloat />
         <Analytics />
+        {process.env.NEXT_PUBLIC_GA_ID ? (
+          <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        ) : null}
       </body>
     </html>
   )

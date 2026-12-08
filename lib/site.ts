@@ -9,6 +9,7 @@ export const site = {
     { days: "Saturday", open: "08:00", close: "16:00" },
   ],
   foundedYear: 2020,
+  // TODO(client): Confirm the completed-project count; currently set to 10.
   projectsCompleted: 10,
   // TODO(client): Confirm the company street address and locality.
   address: undefined as string | undefined,

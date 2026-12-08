@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { useToast } from "@/hooks/use-toast"
 import { Calculator } from "lucide-react"
+import { trackGenerateLead } from "@/lib/track"
 
 interface GetQuoteModalProps {
   children: React.ReactNode
@@ -32,6 +33,7 @@ export function GetQuoteModal({ children }: GetQuoteModalProps) {
         variant: result.success ? "default" : "destructive",
       })
       if (result.success) {
+        trackGenerateLead("quote")
         form.reset()
         setOpen(false)
       }
