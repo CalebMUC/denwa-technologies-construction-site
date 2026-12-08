@@ -5,27 +5,36 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { MapPin, Phone, Mail, Clock, Calculator, CheckCircle, AlertCircle } from "lucide-react"
-import { GetQuoteModal } from "./get-quote-modal"
+import { Phone, Mail, Clock, MessageCircle, CheckCircle, AlertCircle } from "lucide-react"
 import { submitContactForm } from "@/app/actions/contact"
 import { Alert, AlertDescription } from "@/components/ui/alert"
+import { site } from "@/lib/site"
 
 const contactInfo = [
-
   {
     icon: Phone,
     title: "Phone",
-    details: "+254 717671843",
+    details: site.phoneDisplay,
+    href: `tel:${site.phone}`,
   },
   {
     icon: Mail,
     title: "Email",
-    details: "info@denwainnovations.co.ke",
+    details: site.email,
+    href: `mailto:${site.email}`,
   },
   {
     icon: Clock,
     title: "Working Hours",
-    details: "Mon-Fri: 7AM-6PM, Sat: 8AM-4PM",
+    details: site.hours.map((hours, index) =>
+      `${index === 0 ? "Mon–Fri" : "Sat"}: ${Number(hours.open.slice(0, 2))}–${Number(hours.close.slice(0, 2))}`,
+    ).join(", "),
+  },
+  {
+    icon: MessageCircle,
+    title: "WhatsApp",
+    details: "Chat with us",
+    href: `https://wa.me/${site.phone.replace(/\D/g, "")}`,
   },
 ]
 
@@ -158,11 +167,25 @@ export function ContactSection() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-foreground mb-1">{info.title}</h4>
-                      <p className="text-muted-foreground">{info.details}</p>
+                      {info.href ? (
+                        <a
+                          href={info.href}
+                          target={info.title === "WhatsApp" ? "_blank" : undefined}
+                          rel={info.title === "WhatsApp" ? "noopener noreferrer" : undefined}
+                          className="text-muted-foreground hover:text-foreground"
+                        >
+                          {info.details}
+                        </a>
+                      ) : (
+                        <p className="text-muted-foreground">{info.details}</p>
+                      )}
                     </div>
                   </div>
                 ))}
               </div>
+              {site.ncaRegistrationNumber && (
+                <p className="text-sm text-muted-foreground">NCA registration: {site.ncaRegistrationNumber}</p>
+              )}
             </div>
 
             {/* <Card className="bg-card border-border">

@@ -1,14 +1,15 @@
 "use client"
 
 import { Card, CardContent } from "@/components/ui/card"
-import { Award, Clock, Users, Star, Shield, Wrench } from "lucide-react"
+import { Award, Clock, Users, Star } from "lucide-react"
 import { motion } from "framer-motion"
+import { site, yearsInBusiness } from "@/lib/site"
 
 const features = [
   {
     icon: Users,
     title: "Experienced Professionals",
-    description: "A seasoned team with over 5 years in residential and commercial projects across Kenya.",
+    description: `Denwa Innovations was established in ${site.foundedYear} and has completed residential and commercial projects across Kenya.`,
   },
   {
     icon: Award,
@@ -17,8 +18,8 @@ const features = [
   },
   {
     icon: Clock,
-    title: "Timely Delivery",
-    description: "Projects delivered on schedule, every time. We respect your timeline and budget constraints.",
+    title: "Project Coordination",
+    description: "Project management and coordination are available as part of Denwa Innovations' construction services.",
   },
   {
     icon: Star,
@@ -170,20 +171,14 @@ export function WhyChooseUsSection() {
               Ready to Experience the Denwa Difference?
             </h3>
             <p className="text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Join hundreds of satisfied clients who chose quality, reliability, and excellence for their construction projects.
+              Explore Denwa Innovations' projects and construction services in Kenya.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Shield className="h-4 w-4 text-orange-600" />
-                <span>Licensed & Insured</span>
+                <span>{site.projectsCompleted}+ projects completed</span>
               </div>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Wrench className="h-4 w-4 text-orange-600" />
-                <span>5+ Years Experience</span>
-              </div>
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Star className="h-4 w-4 text-orange-600" />
-                <span>100% Client Satisfaction</span>
+                <span>{yearsInBusiness}+ years since established</span>
               </div>
             </div>
           </div>

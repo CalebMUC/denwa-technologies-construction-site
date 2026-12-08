@@ -1,345 +1,57 @@
-"use client"
-
+import Image from "next/image"
+import Link from "next/link"
+import { Calendar, MapPin } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { ExternalLink, MapPin, Calendar, ChevronLeft, ChevronRight, X, Eye } from "lucide-react"
-import { useState, useEffect, useCallback } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import Image from "next/image"
-
-const projectImages = (slug: string, count: number) =>
-  Array.from({ length: count }, (_, index) => `/images/projects/${slug}/${String(index + 1).padStart(2, "0")}.webp`)
-
-const projects = [
-  { slug: "culvert-construction", title: "Culvert Construction", category: "Infrastructure", status: "Completed", location: "Kenya", year: "2024", image: "/images/projects/culvert-complete/02.webp", images: projectImages("culvert-complete", 2), description: "Professional culvert construction ensuring proper water drainage and infrastructure development." },
-  { slug: "highlands-landscaping", title: "Highlands Landscaping", category: "Residential", status: "Completed", location: "Nyeri", year: "2023", image: "/images/projects/higlands-landscaping-complete/07.webp", images: projectImages("higlands-landscaping-complete", 7), description: "Complete landscaping transformation at Highlands featuring modern garden design and sustainable practices." },
-  { slug: "mansionate-speaker-house", title: "Mansionate Speaker House", category: "Residential", status: "Completed", location: "Nyeri", year: "2024", image: "/images/projects/mansionate-speaker-nyeri-complete/27.webp", images: projectImages("mansionate-speaker-nyeri-complete", 27), description: "Luxurious mansion construction in Nyeri featuring modern architecture and premium finishes." },
-  { slug: "nyeri-warehouse", title: "Nyeri Warehouse", category: "Commercial", status: "Completed", location: "Nyeri", year: "2024", image: "/images/projects/nyeri-ware-house-complete/31.webp", images: projectImages("nyeri-ware-house-complete", 39), description: "Large-scale warehouse construction providing modern storage solutions for commercial operations." },
-  { slug: "perimeter-wall-kimbo", title: "Perimeter Wall Kimbo", category: "Residential", status: "Completed", location: "Ruiru, Kimbo", year: "2023", image: "/images/projects/peerimetre-kimbo-complete/16.webp", images: projectImages("peerimetre-kimbo-complete", 16), description: "Secure perimeter wall construction in Kimbo ensuring property safety and boundary definition." },
-  { slug: "perimeter-wall-limuru", title: "Perimeter Wall Limuru", category: "Residential", status: "Completed", location: "Limuru", year: "2023", image: "/images/projects/perimetre-limuru-complete/11.webp", images: projectImages("perimetre-limuru-complete", 11), description: "Professional perimeter wall installation in Limuru with modern gate integration." },
-  { slug: "perimeter-wall-ruiru", title: "Perimeter Wall Ruiru", category: "Residential", status: "Completed", location: "Ruiru", year: "2023", image: "/images/projects/perimtre-ruiru-complete/11.webp", images: projectImages("perimtre-ruiru-complete", 11), description: "Comprehensive perimeter wall construction in Ruiru ensuring security and aesthetic appeal." },
-  { slug: "riara-ridge-3-bedroom-house", title: "Riara Ridge 3-Bedroom House", category: "Residential", status: "Ongoing", location: "Limuru, Ridge Estate", year: "2024", image: "/images/projects/riara-ridge-3-bedroom-ongoing/17.webp", images: projectImages("riara-ridge-3-bedroom-ongoing", 17), description: "Modern 3-bedroom house construction at Riara Ridge featuring contemporary design and quality finishes." },
-  { slug: "steel-structure-nyeri", title: "Steel Structure Nyeri", category: "Industrial", status: "Completed", location: "Nyeri", year: "2024", image: "/images/projects/steel-structure-in-nyeri-compl/01.webp", images: projectImages("steel-structure-in-nyeri-compl", 7), description: "Industrial steel structure construction in Nyeri providing robust framework for commercial operations." },
-  { slug: "mary-immaculate-school", title: "Mary Immaculate School", category: "Commercial", status: "Completed", location: "Nyeri, Kenya", year: "2023", image: "/images/projects/mary-immaculate/33.webp", images: projectImages("mary-immaculate", 33), description: "Mary Immaculate primary school multi-story classrooms construction project." },
-  { slug: "gate-house-kimbo", title: "Gate House Kimbo", category: "Residential", status: "Completed", location: "Ruiru, Kimbo", year: "2022", image: "/images/projects/gate-house-kimbo-complete/07.webp", images: projectImages("gate-house-kimbo-complete", 7), description: "Professional gate house construction at Kimbo Ruiru with modern security features." },
-]
-
-const slideVariants = {
-  enter: (direction: number) => ({ x: direction > 0 ? 1000 : -1000, opacity: 0 }),
-  center: { zIndex: 1, x: 0, opacity: 1 },
-  exit: (direction: number) => ({ zIndex: 0, x: direction < 0 ? 1000 : -1000, opacity: 0 }),
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.95 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-  },
-}
-
-const modalVariants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: { opacity: 1, scale: 1 },
-  exit: { opacity: 0, scale: 0.8 },
-}
-
-function ProjectGalleryModal({ project, isOpen, onClose }: any) {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const nextImage = () => setCurrentImageIndex((prev) => (prev + 1) % project.images.length)
-  const prevImage = () => setCurrentImageIndex((prev) => (prev - 1 + project.images.length) % project.images.length)
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isOpen) return
-      if (e.key === "ArrowLeft") prevImage()
-      if (e.key === "ArrowRight") nextImage()
-      if (e.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [isOpen])
-
-  if (!isOpen) return null
-
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <motion.div
-        variants={modalVariants}
-        initial="hidden"
-        animate="visible"
-        exit="exit"
-        className="relative max-w-6xl max-h-[90vh] mx-4 bg-white rounded-2xl overflow-hidden shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 p-2 bg-black/50 text-white rounded-full hover:bg-black/70"
-        >
-          <X className="h-5 w-5" />
-        </button>
-
-        <button
-          onClick={prevImage}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-black/50 text-white rounded-full hover:bg-black/70"
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-
-        <button
-          onClick={nextImage}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-10 p-3 bg-black/50 text-white rounded-full hover:bg-black/70"
-        >
-          <ChevronRight className="h-6 w-6" />
-        </button>
-
-        <motion.div
-          key={currentImageIndex}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }}
-          className="relative w-full h-96 md:h-[500px]"
-        >
-          <Image
-            src={project.images[currentImageIndex]}
-            alt={`${project.title} – ${project.location}`}
-            fill
-            sizes="(max-width: 768px) 100vw, 1152px"
-            className="object-cover"
-          />
-        </motion.div>
-
-        <div className="p-6">
-          <h3 className="text-xl font-semibold mb-2 text-foreground">{project.title}</h3>
-          <div className="flex items-center gap-3 text-sm text-muted-foreground mb-3">
-            <span className="bg-primary text-primary-foreground px-2 py-0.5 rounded-full text-xs">{project.category}</span>
-            <span className="flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {project.location}</span>
-            <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" /> {project.year}</span>
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed">{project.description}</p>
-        </div>
-      </motion.div>
-    </motion.div>
-  )
-}
+import { projects } from "@/lib/data/projects"
 
 export function ProjectsSection() {
-  const [currentSlide, setCurrentSlide] = useState(0)
-  const [direction, setDirection] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [selectedProject, setSelectedProject] = useState<any>(null)
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [projectsPerSlide, setProjectsPerSlide] = useState(3)
-
-  const getProjectsPerSlide = () =>
-    typeof window !== "undefined"
-      ? window.innerWidth >= 1024
-        ? 3
-        : window.innerWidth >= 768
-        ? 2
-        : 1
-      : 3
-
-  useEffect(() => {
-    const handleResize = () => setProjectsPerSlide(getProjectsPerSlide())
-    handleResize()
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
-  const totalSlides = Math.ceil(projects.length / projectsPerSlide)
-
-  useEffect(() => {
-    if (isPaused) return
-    const timer = setInterval(() => paginate(1), 6000)
-    return () => clearInterval(timer)
-  }, [currentSlide, isPaused, totalSlides])
-
-  const paginate = useCallback(
-    (newDirection: number) => {
-      setDirection(newDirection)
-      setCurrentSlide((prev) =>
-        newDirection === 1 ? (prev === totalSlides - 1 ? 0 : prev + 1) : prev === 0 ? totalSlides - 1 : prev - 1
-      )
-    },
-    [totalSlides]
-  )
-
-  const getCurrentProjects = () => {
-    const start = currentSlide * projectsPerSlide
-    return projects.slice(start, start + projectsPerSlide)
-  }
-
-  const openModal = (project: any) => {
-    setSelectedProject(project)
-    setIsModalOpen(true)
-  }
+  const featuredProjects = projects.filter((project) => project.featured)
 
   return (
-    <section
-      id="projects"
-      className="py-20 bg-white relative overflow-hidden"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-semibold text-foreground mb-4">
-            Our Projects <span className="bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">Across Kenya</span>
+    <section id="projects" className="relative overflow-hidden bg-white py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 text-center">
+          <h2 className="mb-4 text-3xl font-semibold text-foreground md:text-4xl">
+            Our Projects <span className="text-primary">Across Kenya</span>
           </h2>
-          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Ongoing and completed projects showcasing our expertise in residential, commercial, and infrastructure construction.
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            Ongoing and completed projects showcasing residential, commercial, and infrastructure construction.
           </p>
-        </motion.div>
-
-        <div className="relative mb-10">
-          <button
-            onClick={() => paginate(-1)}
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg rounded-full p-2 hover:scale-110"
-          >
-            <ChevronLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <button
-            onClick={() => paginate(1)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-white shadow-lg rounded-full p-2 hover:scale-110"
-          >
-            <ChevronRight className="h-5 w-5 text-foreground" />
-          </button>
-
-          <div className="relative h-[460px] overflow-hidden rounded-2xl">
-            <AnimatePresence initial={false} custom={direction}>
-              <motion.div
-                key={currentSlide}
-                custom={direction}
-                variants={slideVariants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{
-                  x: { type: "spring", stiffness: 300, damping: 30 },
-                  opacity: { duration: 0.2 },
-                }}
-                className="absolute inset-0 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              >
-                {getCurrentProjects().map((project, i) => (
-                  <motion.div 
-                    key={i} 
-                    variants={cardVariants} 
-                    initial="hidden" 
-                    animate="visible"
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
-                  >
-                    <Card
-                      className="h-full bg-white/90 backdrop-blur-sm border-0 shadow-md hover:shadow-lg transition-all duration-300 group hover:scale-[1.02] cursor-pointer"
-                      onClick={() => openModal(project)}
-                    >
-                      <div className="relative h-56 overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt={`${project.title} – ${project.location}`}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover group-hover:scale-110 transition-transform duration-500"
-                        />
-
-                        {/* ✅ Status Badge */}
-                        <span
-                          className={`absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-medium text-white ${
-                            project.status === "Completed"
-                              ? "bg-green-600"
-                              : project.status === "Ongoing"
-                              ? "bg-yellow-500"
-                              : "bg-gray-400"
-                          }`}
-                        >
-                          {project.status}
-                        </span>
-
-                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 flex items-center justify-center transition-all duration-300">
-                          <Eye className="h-5 w-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
-                        </div>
-                      </div>
-                      <CardContent className="p-5">
-                        <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                          {project.title}
-                        </h3>
-                        <div className="flex items-center gap-3 mb-2 text-xs text-muted-foreground">
-                          <span className="flex items-center gap-1">
-                            <MapPin className="h-3 w-3" /> {project.location}
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <Calendar className="h-3 w-3" /> {project.year}
-                          </span>
-                        </div>
-                        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3 mb-3">
-                          {project.description}
-                        </p>
-                        <Button variant="outline" size="sm" className="border-primary/30 hover:bg-primary hover:text-white">
-                          View Gallery
-                        </Button>
-                      </CardContent>
-                    </Card>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="mt-6 flex justify-center gap-2">
-            {Array.from({ length: totalSlides }).map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentSlide(index)}
-                className={`w-2.5 h-2.5 rounded-full transition-all ${
-                  index === currentSlide ? "bg-primary scale-125" : "bg-muted-foreground/30"
-                }`}
-              />
-            ))}
-          </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mt-16"
-        >
-          <div className="bg-gradient-to-br from-white/90 to-muted/40 backdrop-blur-sm rounded-2xl p-10 md:p-14 shadow-xl">
-            <h3 className="text-2xl md:text-3xl font-semibold text-foreground mb-4">
-              Ready to Bring Your Vision to Life?
-            </h3>
-            <p className="text-base md:text-lg text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Discover how we turn concepts into exceptional buildings through craftsmanship and innovation.
-            </p>
-            <Button size="lg" className="bg-primary text-white hover:bg-primary/90 px-8 py-3 text-base">
-              View All Projects
-              <ExternalLink className="ml-2 h-4 w-4" />
-            </Button>
-          </div>
-        </motion.div>
-      </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {featuredProjects.map((project) => (
+            <Link key={project.slug} href={`/projects/${project.slug}`} className="group">
+              <Card className="h-full overflow-hidden border-0 shadow-md transition-shadow hover:shadow-xl">
+                <div className="relative h-56">
+                  <Image
+                    src={project.images[0]}
+                    alt={`${project.title} – ${project.location}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <CardContent className="p-5">
+                  <h3 className="mb-2 text-lg font-semibold text-foreground group-hover:text-primary">{project.title}</h3>
+                  <div className="mb-3 flex items-center gap-4 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{project.location}</span>
+                    <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{project.year}</span>
+                  </div>
+                  <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{project.description}</p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
 
-      <AnimatePresence>
-        {selectedProject && (
-          <ProjectGalleryModal
-            project={selectedProject}
-            isOpen={isModalOpen}
-            onClose={() => setIsModalOpen(false)}
-          />
-        )}
-      </AnimatePresence>
+        <div className="mt-12 text-center">
+          <Button asChild size="lg">
+            <Link href="/projects">View All Projects</Link>
+          </Button>
+        </div>
+      </div>
     </section>
   )
 }

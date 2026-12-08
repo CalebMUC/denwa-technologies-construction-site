@@ -1,0 +1,150 @@
+const gallery = (slug: string, count: number) =>
+  Array.from({ length: count }, (_, index) => `/images/projects/${slug}/${String(index + 1).padStart(2, "0")}.webp`)
+
+type Project = {
+  slug: string
+  title: string
+  category: string
+  status: string
+  location: string
+  towns: string[]
+  year: string
+  description: string
+  featured: boolean
+  images: string[]
+}
+
+export const projects: Project[] = [
+  {
+    slug: "culvert-construction",
+    title: "Culvert Construction",
+    category: "Infrastructure",
+    status: "Completed",
+    location: "Kenya",
+    towns: [],
+    year: "2024",
+    description: "Professional culvert construction ensuring proper water drainage and infrastructure development.",
+    featured: true,
+    images: gallery("culvert-complete", 2),
+  },
+  {
+    slug: "highlands-landscaping",
+    title: "Highlands Landscaping",
+    category: "Residential",
+    status: "Completed",
+    location: "Nyeri",
+    towns: ["Nyeri"],
+    year: "2023",
+    description: "Complete landscaping transformation at Highlands featuring modern garden design and sustainable practices.",
+    featured: true,
+    images: gallery("higlands-landscaping-complete", 7),
+  },
+  {
+    slug: "mansionate-speaker-house",
+    title: "Mansionate Speaker House",
+    category: "Residential",
+    status: "Completed",
+    location: "Nyeri",
+    towns: ["Nyeri"],
+    year: "2024",
+    description: "Luxurious mansion construction in Nyeri featuring modern architecture and premium finishes.",
+    featured: true,
+    images: gallery("mansionate-speaker-nyeri-complete", 27),
+  },
+  {
+    slug: "nyeri-warehouse",
+    title: "Nyeri Warehouse",
+    category: "Commercial",
+    status: "Completed",
+    location: "Nyeri",
+    towns: ["Nyeri"],
+    year: "2024",
+    description: "Large-scale warehouse construction providing modern storage solutions for commercial operations.",
+    featured: true,
+    images: gallery("nyeri-ware-house-complete", 39),
+  },
+  {
+    slug: "perimeter-wall-kimbo",
+    title: "Perimeter Wall Kimbo",
+    category: "Residential",
+    status: "Completed",
+    location: "Ruiru, Kimbo",
+    towns: ["Ruiru"],
+    year: "2023",
+    description: "Secure perimeter wall construction in Kimbo ensuring property safety and boundary definition.",
+    featured: true,
+    images: gallery("peerimetre-kimbo-complete", 16),
+  },
+  {
+    slug: "perimeter-wall-limuru",
+    title: "Perimeter Wall Limuru",
+    category: "Residential",
+    status: "Completed",
+    location: "Limuru",
+    towns: ["Limuru"],
+    year: "2023",
+    description: "Professional perimeter wall installation in Limuru with modern gate integration.",
+    featured: true,
+    images: gallery("perimetre-limuru-complete", 11),
+  },
+  {
+    slug: "perimeter-wall-ruiru",
+    title: "Perimeter Wall Ruiru",
+    category: "Residential",
+    status: "Completed",
+    location: "Ruiru",
+    towns: ["Ruiru"],
+    year: "2023",
+    description: "Comprehensive perimeter wall construction in Ruiru ensuring security and aesthetic appeal.",
+    featured: false,
+    images: gallery("perimtre-ruiru-complete", 11),
+  },
+  {
+    slug: "riara-ridge-3-bedroom-house",
+    title: "Riara Ridge 3-Bedroom House",
+    category: "Residential",
+    status: "Ongoing",
+    location: "Limuru, Ridge Estate",
+    towns: ["Limuru"],
+    year: "2024",
+    description: "Modern 3-bedroom house construction at Riara Ridge featuring contemporary design and quality finishes.",
+    featured: false,
+    images: gallery("riara-ridge-3-bedroom-ongoing", 17),
+  },
+  {
+    slug: "steel-structure-nyeri",
+    title: "Steel Structure Nyeri",
+    category: "Industrial",
+    status: "Completed",
+    location: "Nyeri",
+    towns: ["Nyeri"],
+    year: "2024",
+    description: "Industrial steel structure construction in Nyeri providing robust framework for commercial operations.",
+    featured: false,
+    images: gallery("steel-structure-in-nyeri-compl", 7),
+  },
+  {
+    slug: "mary-immaculate-school",
+    title: "Mary Immaculate School",
+    category: "Commercial",
+    status: "Completed",
+    location: "Nyeri, Kenya",
+    towns: ["Nyeri"],
+    year: "2023",
+    description: "Mary Immaculate primary school multi-story classrooms construction project.",
+    featured: false,
+    images: gallery("mary-immaculate", 33),
+  },
+  {
+    slug: "gate-house-kimbo",
+    title: "Gate House Kimbo",
+    category: "Residential",
+    status: "Completed",
+    location: "Ruiru, Kimbo",
+    towns: ["Ruiru"],
+    year: "2022",
+    description: "Professional gate house construction at Kimbo Ruiru with modern security features.",
+    featured: false,
+    images: gallery("gate-house-kimbo-complete", 7),
+  },
+]

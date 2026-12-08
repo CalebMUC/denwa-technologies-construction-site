@@ -1,155 +1,118 @@
 "use client"
 
-import { Facebook, Twitter, Instagram, Linkedin, MapPin, Phone, Mail, Building2 } from "lucide-react"
+import Link from "next/link"
+import { MapPin, Phone, Mail, Building2 } from "lucide-react"
 import { motion } from "framer-motion"
+import { site } from "@/lib/site"
+import { services } from "@/lib/data/services"
+
+const socialLinks = [
+  { key: "facebook", href: site.socials.facebook },
+  { key: "instagram", href: site.socials.instagram },
+  { key: "linkedin", href: site.socials.linkedin },
+  { key: "twitter", href: site.socials.twitter },
+].filter((social): social is { key: string; href: string } => Boolean(social.href))
 
 export function Footer() {
   return (
-    <footer className="bg-gray-900 relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800"></div>
-        <div className="absolute inset-0 bg-grid-white/[0.02] bg-grid-24"></div>
-      </div>
-
-      <div className="max-w-6xl mx-auto px-8 py-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
-          {/* Company Info */}
-          <motion.div 
+    <footer className="relative overflow-hidden bg-gray-900">
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800" />
+      <div className="relative z-10 mx-auto max-w-6xl px-8 py-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
             className="lg:col-span-2"
           >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-gradient-to-br from-orange-600 to-orange-700 rounded-xl flex items-center justify-center">
+            <Link href="/" className="mb-6 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-700">
                 <Building2 className="h-5 w-5 text-white" />
-              </div>
-              <h3 className="text-xl font-bold text-white font-inter">Denwa Innovations</h3>
-            </div>
-            
-            <p className="text-gray-300 mb-6 max-w-md leading-relaxed text-sm">
-              Established in 2020, we've grown into Kenya's most trusted construction partner, 
-                delivering precision and quality across diverse projects and challenging environments.
+              </span>
+              <span className="text-xl font-bold text-white">{site.name}</span>
+            </Link>
+            <p className="mb-6 max-w-md text-sm leading-relaxed text-gray-300">
+              Construction and landscaping projects in Kenya. Established in {site.foundedYear}.
             </p>
-            
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-orange-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">Nairobi, Kenya</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-orange-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">+254 717 671 843</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-orange-500 flex-shrink-0" />
-                <span className="text-gray-300 text-sm">info@denwatech.co.ke</span>
-              </div>
+            <div className="mb-6 space-y-3">
+              {site.address && (
+                <div className="flex items-center gap-3">
+                  <MapPin className="h-4 w-4 flex-shrink-0 text-orange-500" />
+                  <span className="text-sm text-gray-300">{site.address}</span>
+                </div>
+              )}
+              {site.ncaRegistrationNumber && (
+                <p className="text-sm text-gray-300">NCA registration: {site.ncaRegistrationNumber}</p>
+              )}
+              <a href={`tel:${site.phone}`} className="flex items-center gap-3 text-sm text-gray-300 hover:text-white">
+                <Phone className="h-4 w-4 flex-shrink-0 text-orange-500" />
+                {site.phoneDisplay}
+              </a>
+              <a href={`mailto:${site.email}`} className="flex items-center gap-3 text-sm text-gray-300 hover:text-white">
+                <Mail className="h-4 w-4 flex-shrink-0 text-orange-500" />
+                {site.email}
+              </a>
             </div>
-            
-            <div className="flex space-x-4">
-              {[
-                { icon: Facebook, href: "#" },
-                { icon: Twitter, href: "#" },
-                { icon: Instagram, href: "#" },
-                { icon: Linkedin, href: "#" }
-              ].map(({ icon: Icon, href }, index) => (
-                <a 
-                  key={index}
-                  href={href} 
-                  className="w-10 h-10 bg-gray-800 hover:bg-orange-600 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 group"
-                >
-                  <Icon className="h-4 w-4 text-gray-400 group-hover:text-white" />
-                </a>
-              ))}
-            </div>
+            {socialLinks.length > 0 && (
+              <div className="flex space-x-4">
+                {socialLinks.map((social) => {
+                  return (
+                    <a
+                      key={social.key}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.key}
+                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-gray-800 transition-colors hover:bg-orange-600"
+                    >
+                      <span className="text-xs capitalize text-gray-300">{social.key}</span>
+                    </a>
+                  )
+                })}
+              </div>
+            )}
           </motion.div>
 
-          {/* Services */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="font-semibold text-white mb-6 font-inter">Our Services</h4>
+          <div>
+            <h2 className="mb-6 font-semibold text-white">Our Services</h2>
             <ul className="space-y-3">
-              {[
-                "Residential Construction",
-                "Commercial Buildings",
-                "Industrial Facilities",
-                "Infrastructure Projects",
-                "Renovation & Remodeling",
-                "Project Management"
-              ].map((service, index) => (
-                <li key={index}>
-                  <a 
-                    href="#" 
-                    className="text-gray-400 hover:text-orange-400 transition-colors text-sm leading-relaxed hover:translate-x-1 inline-block transition-transform"
-                  >
-                    {service}
-                  </a>
+              {services.map((service) => (
+                <li key={service.slug}>
+                  <Link href={`/services/${service.slug}`} className="text-sm text-gray-400 transition-colors hover:text-orange-400">
+                    {service.title}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
 
-          {/* Company */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="font-semibold text-white mb-6 font-inter">Company</h4>
+          <div>
+            <h2 className="mb-6 font-semibold text-white">Company</h2>
             <ul className="space-y-3">
               {[
-                "About Us",
-                "Our Projects",
-                "Testimonials",
-                "Careers",
-                "Contact Us",
-                "Get Quote"
-              ].map((item, index) => (
-                <li key={index}>
-                  <a 
-                    href="#" 
-                    className="text-gray-400 hover:text-orange-400 transition-colors text-sm leading-relaxed hover:translate-x-1 inline-block transition-transform"
-                  >
-                    {item}
-                  </a>
+                { label: "About Us", href: "/#about" },
+                { label: "Our Projects", href: "/projects" },
+                { label: "Contact Us", href: "/contact" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="text-sm text-gray-400 transition-colors hover:text-orange-400">
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Bottom Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
-        >
-          <p className="text-gray-400 text-sm">
-            © 2025 Denwa Technologies Construction. All rights reserved.
-          </p>
-          <div className="flex space-x-8">
-            <a href="#" className="text-gray-400 hover:text-gray-300 text-sm transition-colors">
-              Privacy Policy
-            </a>
-            <a href="#" className="text-gray-400 hover:text-gray-300 text-sm transition-colors">
-              Terms of Service
-            </a>
-          </div>
-        </motion.div>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-gray-800 pt-8 md:flex-row">
+          <p className="text-sm text-gray-400">© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <Link href="/contact" className="text-sm text-gray-400 transition-colors hover:text-gray-300">
+            Contact Denwa Innovations
+          </Link>
+        </div>
       </div>
-
-      {/* Orange accent line */}
-      <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-600 via-orange-500 to-orange-600"></div>
+      <div className="absolute left-0 right-0 top-0 h-1 bg-gradient-to-r from-orange-600 via-orange-500 to-orange-600" />
     </footer>
   )
 }

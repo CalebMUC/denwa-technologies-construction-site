@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import { Analytics } from '@vercel/analytics/next'
+import { Navigation } from '@/components/navigation'
+import { Footer } from '@/components/footer'
+import { WhatsAppFloat } from '@/components/whatsapp-float'
 import './globals.css'
 
 // ✅ SEO Metadata for Denwa Innovations
@@ -47,34 +50,6 @@ export const metadata: Metadata = {
   },
 }
 
-const schemaData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Denwa Innovations",
-    url: "https://www.denwainnovations.co.ke",
-    logo: "https://minimartke-products-upload.s3.us-east-1.amazonaws.com/product-images/27d14ce7-791c-499e-9473-0c1368861a65.jpg",
-    description:
-      "Denwa Innovations is a trusted construction company in Kenya providing residential, commercial, and industrial building solutions with quality craftsmanship and innovation.",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Nairobi, Kenya",
-      addressLocality: "Nairobi",
-      addressCountry: "KE",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: "+254717671843",
-      contactType: "Customer Service",
-      areaServed: "KE",
-      availableLanguage: "English",
-    },
-    sameAs: [
-      "https://www.facebook.com/denwainnovations", // optional
-      "https://www.linkedin.com/company/denwa-innovations", // optional
-      "https://www.instagram.com/denwainnovations", // optional
-    ],
-  }
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -83,11 +58,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`font-sans ${GeistSans.variable} ${GeistMono.variable}`}>
-          <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        />
+        <Navigation />
         {children}
+        <Footer />
+        <WhatsAppFloat />
         <Analytics />
       </body>
     </html>

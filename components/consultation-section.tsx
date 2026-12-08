@@ -6,6 +6,7 @@ import { CheckCircle, Clock, Users, Award, ChevronLeft, ChevronRight, MessageCir
 import { GetQuoteModal } from "@/components/get-quote-modal"
 import { useState, useEffect, useCallback } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import { site } from "@/lib/site"
 
 const benefits = [
   {
@@ -28,7 +29,7 @@ const benefits = [
   {
     icon: Award,
     title: "Proven Results",
-    description: "Over 500+ successful projects across Kenya. We bring experience and expertise to every consultation.",
+    description: `${site.projectsCompleted}+ projects completed. We bring experience and expertise to every consultation.`,
   },
 ]
 

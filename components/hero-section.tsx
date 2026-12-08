@@ -6,6 +6,7 @@ import { ArrowRight, Phone } from "lucide-react"
 import { GetQuoteModal } from "./get-quote-modal"
 import { motion, useAnimation, useInView } from "framer-motion"
 import Image from "next/image"
+import { site, yearsInBusiness } from "@/lib/site"
 
 // 🧩 Custom Hook for smooth count-up animation
 function useCountUp(target: number, start: number = 0, duration: number = 2000, trigger: boolean = false) {
@@ -39,8 +40,8 @@ export function HeroSection() {
   }, [isInView, controls])
 
   // Counters
-  const projects = useCountUp(10, 0, 2500, isInView)
-  const years = useCountUp(5, 0, 2000, isInView)
+  const projects = useCountUp(site.projectsCompleted, 0, 2500, isInView)
+  const years = useCountUp(yearsInBusiness, 0, 2000, isInView)
 
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-24 pb-16">
@@ -85,11 +86,9 @@ export function HeroSection() {
             animate="visible"
             className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight font-inter tracking-tight drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)]"
           >
-            Denwa Innovation
+            <span className="text-orange-400">Denwa Innovations</span>
             <br />
-            <span className="bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text text-transparent">
-              Construction Company
-            </span>
+            Construction Company in Nyeri, Limuru &amp; Ruiru, Kenya
           </motion.h1>
 
           {/* 🔶 Decorative Line */}
@@ -115,7 +114,7 @@ export function HeroSection() {
             animate="visible"
             className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto leading-relaxed font-medium"
           >
-            Building your dreams with precision, quality, and over 5 years of trusted expertise. 
+            Building your dreams with precision, quality, and {yearsInBusiness}+ years of experience.
             From concept to completion, we deliver excellence.
           </motion.p>
 
@@ -165,9 +164,7 @@ export function HeroSection() {
           >
             <div className="flex flex-col sm:flex-row items-center justify-center gap-8 text-white/80">
               <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-orange-400 font-inter">
-                  {projects}+
-                </div>
+                <div className="text-3xl md:text-4xl font-bold text-orange-400 font-inter">{projects}+</div>
                 <div className="text-sm font-medium">Projects Completed</div>
               </div>
               <div className="hidden sm:block w-px h-8 bg-white/20"></div>
@@ -177,11 +174,15 @@ export function HeroSection() {
                 </div>
                 <div className="text-sm font-medium">Years Experience</div>
               </div>
-              <div className="hidden sm:block w-px h-8 bg-white/20"></div>
-              <div className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-orange-400 font-inter">NCA</div>
-                <div className="text-sm font-medium">Licensed</div>
-              </div>
+              {site.ncaRegistrationNumber && (
+                <>
+                  <div className="hidden sm:block w-px h-8 bg-white/20"></div>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-orange-400 font-inter">NCA {site.ncaRegistrationNumber}</div>
+                    <div className="text-sm font-medium">Registration</div>
+                  </div>
+                </>
+              )}
             </div>
           </motion.div>
         </motion.div>

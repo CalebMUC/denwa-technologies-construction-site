@@ -1,12 +1,13 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next"
+import { site } from "@/lib/site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/admin'], // optional: any private routes
+      disallow: ["/admin"],
     },
-    sitemap: 'https://www.denwainnovations.co.ke/sitemap.xml',
+    sitemap: `${site.url}/sitemap.xml`,
   }
 }

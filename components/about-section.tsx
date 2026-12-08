@@ -4,15 +4,16 @@ import { Button } from "@/components/ui/button"
 import { CheckCircle } from "lucide-react"
 import { motion } from "framer-motion"
 import Image from "next/image"
+import Link from "next/link"
+import { site, yearsInBusiness } from "@/lib/site"
 
 const achievements = [
-  "10+ Successful Projects Across Kenya",
-  "Combined team experience over 2 decades",
-  "Licensed by National Construction Authority",
-  "Award-Winning Kenyan Construction Team",
+  `${site.projectsCompleted}+ projects completed`,
+  "Residential, commercial, and infrastructure construction",
+  site.ncaRegistrationNumber ? `NCA Registration: ${site.ncaRegistrationNumber}` : undefined,
   "Expertise in Local Building Codes",
   "Sustainable Construction Practices",
-]
+].filter((achievement): achievement is string => Boolean(achievement))
 
 export function AboutSection() {
   return (
@@ -42,8 +43,7 @@ export function AboutSection() {
               <div className="w-16 h-1 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full"></div>
               
               <p className="text-lg text-gray-700 leading-relaxed font-medium">
-                Established in 2020, we've grown into Kenya's most trusted construction partner, 
-                delivering precision and quality across diverse projects and challenging environments.
+                Established in {site.foundedYear}, Denwa Innovations delivers construction projects across Kenya.
               </p>
 
 
@@ -68,10 +68,10 @@ export function AboutSection() {
               </div>
 
               <div className="pt-6">
-                <Button 
+                <Button asChild
                   className="bg-orange-600 hover:bg-orange-700 text-white px-8 py-3 text-sm font-semibold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105"
                 >
-                  Learn More About Us
+                  <Link href="/#about">Learn More About Us</Link>
                 </Button>
               </div>
             </div>
@@ -107,7 +107,7 @@ export function AboutSection() {
               className="absolute -bottom-6 -right-6 bg-gradient-to-br from-orange-600 to-orange-700 text-white p-6 rounded-2xl shadow-2xl"
             >
               <div className="text-center">
-                <div className="text-2xl font-bold font-inter">5+</div>
+                <div className="text-2xl font-bold font-inter">{yearsInBusiness}+</div>
                 <div className="text-xs font-medium opacity-90">Years in Kenya</div>
               </div>
             </motion.div>
@@ -121,7 +121,7 @@ export function AboutSection() {
               className="absolute -top-4 -left-4 bg-white p-4 rounded-2xl shadow-lg border border-gray-100"
             >
               <div className="text-center">
-                <div className="text-lg font-bold text-gray-900 font-inter">10+</div>
+                <div className="text-lg font-bold text-gray-900 font-inter">{site.projectsCompleted}+</div>
                 <div className="text-xs text-gray-600 font-medium">Projects</div>
               </div>
             </motion.div>

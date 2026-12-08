@@ -1,30 +1,23 @@
-import { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next"
+import { areas } from "@/lib/data/areas"
+import { projects } from "@/lib/data/projects"
+import { services } from "@/lib/data/services"
+import { site } from "@/lib/site"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://www.denwainnovations.co.ke',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 1.0,
-    },
-    {
-      url: 'https://www.denwainnovations.co.ke/about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.denwainnovations.co.ke/projects',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://www.denwainnovations.co.ke/contact',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
+  const paths = [
+    "",
+    "/services",
+    ...services.map((service) => `/services/${service.slug}`),
+    "/projects",
+    ...projects.map((project) => `/projects/${project.slug}`),
+    ...areas.map((area) => `/areas/${area.slug}`),
+    "/contact",
   ]
+
+  return paths.map((path) => ({
+    url: `${site.url}${path}`,
+    changeFrequency: "monthly",
+    priority: path === "" ? 1 : 0.7,
+  }))
 }
