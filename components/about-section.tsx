@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import { CheckCircle } from "lucide-react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 
 const achievements = [
   "10+ Successful Projects Across Kenya",
@@ -84,11 +85,13 @@ export function AboutSection() {
             viewport={{ once: true }}
             className="relative group"
           >
-            <div className="relative overflow-hidden rounded-2xl shadow-xl group-hover:shadow-2xl transition-shadow duration-500">
-              <img
-                src="/professional-construction-team-at-work-site-wearin.jpg"
+            <div className="relative h-[400px] overflow-hidden rounded-2xl shadow-xl group-hover:shadow-2xl transition-shadow duration-500">
+              <Image
+                src="/images/about.webp"
                 alt="Professional construction team at work"
-                className="w-full h-[400px] object-cover group-hover:scale-105 transition-transform duration-700"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
               
               {/* Overlay gradient */}

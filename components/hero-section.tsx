@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ArrowRight, Phone } from "lucide-react"
 import { GetQuoteModal } from "./get-quote-modal"
 import { motion, useAnimation, useInView } from "framer-motion"
+import Image from "next/image"
 
 // 🧩 Custom Hook for smooth count-up animation
 function useCountUp(target: number, start: number = 0, duration: number = 2000, trigger: boolean = false) {
@@ -45,14 +46,19 @@ export function HeroSection() {
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden pt-24 pb-16">
       {/* 🏗 Background with Parallax Zoom */}
       <motion.div
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat will-change-transform"
-        style={{
-          backgroundImage: `url('/construction-site-with-cranes-and-buildings-under-.jpg')`,
-        }}
+        className="absolute inset-0 z-0 overflow-hidden will-change-transform"
         initial={{ scale: 1, opacity: 0.9 }}
         animate={{ scale: 1.05, opacity: 1 }}
         transition={{ duration: 10, ease: "easeOut" }}
       >
+        <Image
+          src="/images/hero.webp"
+          alt="Construction site with cranes and buildings"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
         {/* Softer gradient overlays */}
         <div className="absolute inset-0 bg-gradient-to-br from-gray-900/60 via-gray-900/40 to-gray-900/70" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent" />
