@@ -1,8 +1,18 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { Building2, Factory, Hammer, Home, School, Wrench } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { services } from "@/lib/data/services"
 import { site } from "@/lib/site"
+
+const serviceIcons = {
+  home: Home,
+  building: Building2,
+  factory: Factory,
+  school: School,
+  wrench: Wrench,
+  hammer: Hammer,
+}
 
 export function generateMetadata(): Metadata {
   const title = "Construction Services"
@@ -34,16 +44,22 @@ export default function ServicesPage() {
           Explore residential, commercial, industrial, infrastructure, renovation, management, and landscaping services.
         </p>
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <Link
-              key={service.slug}
-              href={`/services/${service.slug}`}
-              className="rounded-xl border bg-card p-6 transition-shadow hover:shadow-lg"
-            >
-              <h2 className="mb-3 text-xl font-semibold text-foreground">{service.title}</h2>
-              <p className="text-muted-foreground">{service.description}</p>
-            </Link>
-          ))}
+          {services.map((service) => {
+            const Icon = serviceIcons[service.icon]
+            return (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="group rounded-xl border bg-card p-6 transition-shadow hover:shadow-lg"
+              >
+                <div className="mb-4 inline-flex rounded-xl bg-primary/10 p-3 text-primary transition-colors group-hover:bg-primary/20">
+                  <Icon aria-hidden="true" className="h-8 w-8" />
+                </div>
+                <h2 className="mb-3 text-xl font-semibold text-foreground">{service.title}</h2>
+                <p className="text-muted-foreground">{service.description}</p>
+              </Link>
+            )
+          })}
         </div>
       </div>
     </main>

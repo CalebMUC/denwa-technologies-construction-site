@@ -156,3 +156,24 @@
     background-size: 24px 24px;
   }
 }
+
+@media print {
+  .print-hidden,
+  .policy-print-cta {
+    display: none !important;
+  }
+
+  .policy-print-page {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .policy-print-page,
+  .policy-print-page * {
+    color: #000 !important;
+  }
+
+  .policy-print-page section {
+    break-inside: avoid;
+  }
+}

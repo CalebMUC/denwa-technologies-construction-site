@@ -15,7 +15,7 @@ export function WhatsAppFloat() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="print-hidden fixed bottom-6 right-6 z-50">
       <Button
         onClick={handleWhatsAppClick}
         size="lg"

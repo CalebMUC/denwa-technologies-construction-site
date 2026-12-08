@@ -181,6 +181,7 @@ export function TestimonialsSection() {
 
   return (
     <section
+      id="testimonials"
       className="py-28 bg-white relative overflow-hidden"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}

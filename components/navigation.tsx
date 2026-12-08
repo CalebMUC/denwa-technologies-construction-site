@@ -9,24 +9,27 @@ export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
+    <nav className="print-hidden fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <a href="/" className="flex-shrink-0 text-xl font-bold text-foreground">Denwa Innovations</a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
-              <a href="/#about" className="text-muted-foreground hover:text-foreground transition-colors">
+            <div className="ml-6 flex items-baseline space-x-4 lg:ml-10 lg:space-x-8">
+              <a href="/#about" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                 About
               </a>
-              <a href="/services" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                 Services
               </a>
-              <a href="/projects" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/projects" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                 Projects
               </a>
-              <a href="/contact" className="text-muted-foreground hover:text-foreground transition-colors">
+              <a href="/#testimonials" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                Testimonials
+              </a>
+              <a href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
                 Contact
               </a>
             </div>
@@ -59,6 +62,9 @@ export function Navigation() {
               </a>
               <a href="/projects" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
                 Projects
+              </a>
+              <a href="/#testimonials" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+                Testimonials
               </a>
               <a href="/contact" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
                 Contact

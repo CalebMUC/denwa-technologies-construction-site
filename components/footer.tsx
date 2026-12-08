@@ -3,7 +3,9 @@
 import Link from "next/link"
 import { MapPin, Phone, Mail, Building2 } from "lucide-react"
 import { site } from "@/lib/site"
+import { getValidCertificates } from "@/lib/data/certificates"
 import { services } from "@/lib/data/services"
+import { policies } from "@/lib/data/policies"
 import { trackClickCall } from "@/lib/track"
 
 const socialLinks = [
@@ -14,8 +16,20 @@ const socialLinks = [
 ].filter((social): social is { key: string; href: string } => Boolean(social.href))
 
 export function Footer() {
+  const companyLinks = [
+    { label: "About Us", href: "/#about" },
+    { label: "Our Projects", href: "/projects" },
+    { label: "Contact Us", href: "/contact" },
+    ...(policies.some((policy) => policy.published)
+      ? [{ label: "Policies & Procedures", href: "/policies" }]
+      : []),
+    ...(getValidCertificates().length > 0
+      ? [{ label: "Certificates", href: "/certificates" }]
+      : []),
+  ]
+
   return (
-    <footer className="relative overflow-hidden bg-gray-900">
+    <footer className="print-hidden relative overflow-hidden bg-gray-900">
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800" />
       <div className="relative z-10 mx-auto max-w-6xl px-8 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
@@ -84,11 +98,7 @@ export function Footer() {
           <div>
             <h2 className="mb-6 font-semibold text-white">Company</h2>
             <ul className="space-y-3">
-              {[
-                { label: "About Us", href: "/#about" },
-                { label: "Our Projects", href: "/projects" },
-                { label: "Contact Us", href: "/contact" },
-              ].map((item) => (
+              {companyLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm text-gray-400 transition-colors hover:text-orange-400">
                     {item.label}
