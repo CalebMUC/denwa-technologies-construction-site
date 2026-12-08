@@ -189,12 +189,7 @@ export function TestimonialsSection() {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+        <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
             What Our{" "}
             <span className="bg-gradient-to-r from-orange-500 to-orange-700 bg-clip-text text-transparent">
@@ -205,7 +200,7 @@ export function TestimonialsSection() {
             Real testimonials from satisfied clients of our <span className="font-semibold text-orange-600">completed projects</span>. 
             Hear how Denwa Innovation delivered excellence across residential and commercial construction in Kenya.
           </p>
-        </motion.div>
+        </div>
 
         {/* Carousel */}
         <div className="relative mb-20">
@@ -326,16 +321,11 @@ export function TestimonialsSection() {
         </div>
 
         {/* Bottom Note */}
-        <motion.p
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
-        >
+        <p className="text-center text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
           Join hundreds of satisfied clients who trust{" "}
           <span className="font-semibold text-gray-900">Denwa Innovation</span> to bring their projects to life
           with integrity, precision, and craftsmanship.
-        </motion.p>
+        </p>
       </div>
     </section>
   )

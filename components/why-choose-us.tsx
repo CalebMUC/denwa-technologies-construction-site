@@ -2,7 +2,6 @@
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Award, Clock, Users, Star } from "lucide-react"
-import { motion } from "framer-motion"
 import { site, yearsInBusiness } from "@/lib/site"
 
 const features = [
@@ -28,19 +27,6 @@ const features = [
   },
 ]
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 }
-}
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.2, delayChildren: 0.3 }
-  }
-}
-
 export function WhyChooseUsSection() {
   return (
     <section id="why-choose-us" className="py-24 bg-gradient-to-br from-gray-50 via-white to-gray-50 relative overflow-hidden">
@@ -54,48 +40,27 @@ export function WhyChooseUsSection() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 text-balance leading-tight">
             Why Choose
             <span className="bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent"> Us</span>
           </h2>
 
-          <motion.div
-            initial={{ width: 0 }}
-            whileInView={{ width: "6rem" }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="h-1 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full mx-auto mb-6"
-          ></motion.div>
+          <div className="h-1 w-24 bg-gradient-to-r from-orange-600 to-orange-500 rounded-full mx-auto mb-6"></div>
 
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto text-pretty leading-relaxed">
             We don't just build structures — we build trust and long-term relationships through our unwavering 
             commitment to excellence, innovation, and client satisfaction.
           </p>
-        </motion.div>
+        </div>
 
         {/* Features Section */}
         {/* Mobile Carousel */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="block lg:hidden overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory"
-        >
+        <div className="block lg:hidden overflow-x-auto pb-4 -mx-4 px-4 snap-x snap-mandatory">
           <div className="flex space-x-6">
             {features.map((feature, index) => (
-              <motion.div
+              <div
                 key={index}
-                variants={cardVariants}
-                transition={{ duration: 0.6 }}
-                whileHover={{ y: -10, transition: { duration: 0.3 } }}
                 className="min-w-[85%] sm:min-w-[60%] snap-center"
               >
                 <Card className="h-full bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-2xl transition-all duration-300 group relative overflow-hidden">
@@ -116,26 +81,15 @@ export function WhyChooseUsSection() {
                     </div>
                   </CardContent>
                 </Card>
-              </motion.div>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Desktop Grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-        >
+        <div className="hidden lg:grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              transition={{ duration: 0.6 }}
-              whileHover={{ y: -10, transition: { duration: 0.3 } }}
-            >
+            <div key={index}>
               <Card className="h-full bg-white/80 backdrop-blur-sm border-0 shadow-lg hover:shadow-2xl transition-all duration-300 group relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 <CardContent className="p-8 text-center h-full flex flex-col justify-between relative z-10">
@@ -154,18 +108,12 @@ export function WhyChooseUsSection() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
+        <div className="text-center mt-16">
           <div className="bg-gradient-to-br from-white/90 to-gray-50/90 backdrop-blur-sm rounded-3xl p-8 md:p-12 shadow-xl border border-white/20 max-w-4xl mx-auto">
             <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
               Ready to Experience the Denwa Difference?
@@ -182,7 +130,7 @@ export function WhyChooseUsSection() {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Section Divider - Bottom */}

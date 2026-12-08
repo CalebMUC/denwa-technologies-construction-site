@@ -152,12 +152,7 @@ export function ConsultationSection() {
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Enhanced Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+        <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 text-balance leading-tight">
             Get Your Free
             <span className="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent"> Construction Consultation</span>
@@ -166,7 +161,7 @@ export function ConsultationSection() {
             Not sure where to start with your construction project? Our experts are here to help. Get professional
             advice tailored to your specific needs and budget with zero commitment.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           {/* Benefits Carousel */}
@@ -279,12 +274,7 @@ export function ConsultationSection() {
           </div>
 
           {/* What You'll Get Section */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="bg-gradient-to-br from-white/90 to-gray-50/80 backdrop-blur-sm rounded-3xl p-10 shadow-2xl border border-white/20"
-          >
+          <div className="bg-gradient-to-br from-white/90 to-gray-50/80 backdrop-blur-sm rounded-3xl p-10 shadow-2xl border border-white/20">
             <div className="text-center mb-8">
               <h3 className="text-3xl font-bold text-gray-900 mb-6">What You'll Get:</h3>
               <div className="space-y-4">
@@ -296,16 +286,13 @@ export function ConsultationSection() {
                   "Regulatory and permit guidance",
                   "Risk assessment and mitigation",
                 ].map((item, index) => (
-                  <motion.div 
+                  <div
                     key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
                     className="flex items-center text-left"
                   >
                     <CheckCircle className="h-6 w-6 text-green-500 mr-4 flex-shrink-0" />
                     <span className="text-gray-700 text-lg">{item}</span>
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
@@ -321,16 +308,11 @@ export function ConsultationSection() {
               </GetQuoteModal>
               <p className="text-sm text-gray-500">Usually scheduled within 24-48 hours • Available across Kenya</p>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Enhanced CTA Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-20 text-center"
-        >
+        <div className="mt-20 text-center">
           <div className="bg-gradient-to-br from-orange-50/80 to-white/80 backdrop-blur-sm rounded-3xl p-12 md:p-16 max-w-5xl mx-auto shadow-2xl border border-orange-100/50">
             <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
               Ready to Start Your Project?
@@ -364,7 +346,7 @@ export function ConsultationSection() {
               </Button>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
       
       {/* Section Divider - Bottom */}

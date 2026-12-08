@@ -2,7 +2,6 @@
 
 import Link from "next/link"
 import { MapPin, Phone, Mail, Building2 } from "lucide-react"
-import { motion } from "framer-motion"
 import { site } from "@/lib/site"
 import { services } from "@/lib/data/services"
 import { trackClickCall } from "@/lib/track"
@@ -20,13 +19,7 @@ export function Footer() {
       <div className="absolute inset-0 bg-gradient-to-br from-gray-900 via-gray-900 to-gray-800" />
       <div className="relative z-10 mx-auto max-w-6xl px-8 py-16">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
+          <div className="lg:col-span-2">
             <Link href="/" className="mb-6 flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-700">
                 <Building2 className="h-5 w-5 text-white" />
@@ -73,7 +66,7 @@ export function Footer() {
                 })}
               </div>
             )}
-          </motion.div>
+          </div>
 
           <div>
             <h2 className="mb-6 font-semibold text-white">Our Services</h2>
