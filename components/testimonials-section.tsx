@@ -191,7 +191,7 @@ export function TestimonialsSection() {
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
             What Our{" "}
             <span className="bg-gradient-to-r from-orange-500 to-orange-700 bg-clip-text text-transparent">
               Clients Say

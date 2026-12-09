@@ -41,7 +41,7 @@ export function WhyChooseUsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-6 text-balance leading-tight">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-6 text-balance leading-tight">
             Why Choose
             <span className="bg-gradient-to-r from-orange-600 to-orange-500 bg-clip-text text-transparent"> Us</span>
           </h2>

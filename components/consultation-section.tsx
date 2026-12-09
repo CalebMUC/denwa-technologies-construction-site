@@ -153,7 +153,7 @@ export function ConsultationSection() {
       <div className="container mx-auto px-4 relative z-10">
         {/* Enhanced Header */}
         <div className="text-center mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 mb-6 text-balance leading-tight">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-6 text-balance leading-tight">
             Get Your Free
             <span className="bg-gradient-to-r from-orange-500 to-orange-600 bg-clip-text text-transparent"> Construction Consultation</span>
           </h2>
