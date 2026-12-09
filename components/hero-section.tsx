@@ -29,7 +29,8 @@ export function HeroSection() {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight font-inter tracking-tight drop-shadow-[0_3px_6px_rgba(0,0,0,0.6)]">
             <span className="text-orange-400">Denwa Innovations</span>
             <br />
-            Construction Company in Nyeri, Limuru &amp; Ruiru, Kenya
+            {/* Construction Company in Nyeri, Limuru &amp; Ruiru, Kenya */}
+            Construction Company in Kenya.
           </h1>
 
           <div className="flex justify-center">
