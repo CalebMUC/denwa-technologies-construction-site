@@ -1,50 +1,79 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
-import { GetQuoteModal } from "./get-quote-modal"
+import { Menu, MessageCircle, X } from "lucide-react"
+import { site } from "@/lib/site"
+import { trackClickWhatsApp } from "@/lib/track"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const whatsappUrl = `https://wa.me/${site.phone.replace(/\D/g, "")}`
 
   return (
-    <nav className="print-hidden fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <a href="/" className="flex-shrink-0 text-xl font-bold text-foreground">Denwa Innovations</a>
+    <nav aria-label="Main navigation" className="print-hidden fixed inset-x-0 top-0 z-50 border-b border-slate-100 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between lg:h-[88px]">
+          <a href="/" className="flex shrink-0 items-center gap-4" aria-label="Denwa Innovations home">
+            <Image
+              src="/Logo/denwainnovation.jpg"
+              alt="Denwa Innovations Ltd"
+              width={485}
+              height={485}
+              priority
+              className="h-14 w-14 object-contain"
+            />
+            <span className="h-10 w-px bg-orange-500" />
+            <span className="flex flex-col text-sm font-bold uppercase leading-tight tracking-wide text-[#246748]">
+              <span>Denwa Innovations</span>
+              <span>Construction Company</span>
+            </span>
+          </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-6 flex items-baseline space-x-4 lg:ml-10 lg:space-x-8">
-              <a href="/#about" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+          <div className="hidden items-center lg:flex">
+            <div className="flex items-center gap-5 xl:gap-7">
+              <a href="/" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
+                Home
+              </a>
+              <a href="/#about" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 About
               </a>
-              <a href="/services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a href="/services" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Services
               </a>
-              <a href="/projects" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a href="/projects" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Projects
               </a>
-              <a href="/#testimonials" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a href="/#testimonials" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Testimonials
               </a>
-              <a href="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              <a href="/contact" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Contact
               </a>
             </div>
-          </div>
-
-          <div className="hidden md:block">
-            <GetQuoteModal>
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90">Get Quote</Button>
-            </GetQuoteModal>
-            {/* </CHANGE> */}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={trackClickWhatsApp}
+              className="ml-7 inline-flex h-14 items-center gap-3 rounded-full bg-[#246748] px-7 text-sm font-medium text-white shadow-lg shadow-green-950/10 transition hover:-translate-y-0.5 hover:bg-[#1d573d]"
+            >
+              <span>Need Help? Talk To Us</span>
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            </a>
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
-            <Button variant="ghost" size="sm" onClick={() => setIsOpen(!isOpen)}>
+          <div className="lg:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={isOpen}
+            >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
@@ -52,29 +81,39 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-card border-t border-border">
-              <a href="/#about" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+          <div className="border-t border-slate-100 pb-4 pt-3 lg:hidden">
+            <div className="space-y-1">
+              <a href="/" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
+                Home
+              </a>
+              <a href="/#about" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 About
               </a>
-              <a href="/services" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+              <a href="/services" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Services
               </a>
-              <a href="/projects" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+              <a href="/projects" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Projects
               </a>
-              <a href="/#testimonials" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+              <a href="/#testimonials" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Testimonials
               </a>
-              <a href="/contact" className="block px-3 py-2 text-muted-foreground hover:text-foreground" onClick={() => setIsOpen(false)}>
+              <a href="/contact" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Contact
               </a>
-              <div className="px-3 py-2">
-                <GetQuoteModal>
-                  <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">Get Quote</Button>
-                </GetQuoteModal>
-                {/* </CHANGE> */}
-              </div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => {
+                  trackClickWhatsApp()
+                  setIsOpen(false)
+                }}
+                className="mt-3 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#246748] px-5 text-sm font-medium text-white shadow-md transition hover:bg-[#1d573d]"
+              >
+                <span>Need Help? Talk To Us</span>
+                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         )}
