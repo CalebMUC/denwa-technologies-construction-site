@@ -5,6 +5,7 @@ import { getValidCertificates } from "@/lib/data/certificates"
 import { projects } from "@/lib/data/projects"
 import { policies } from "@/lib/data/policies"
 import { services } from "@/lib/data/services"
+import { articles } from "@/lib/data/articles"
 import { site } from "@/lib/site"
 
 export const revalidate = 86400
@@ -20,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((project) => `/projects/${project.slug}`),
     ...areas.map((area) => `/areas/${area.slug}`),
     "/contact",
+    "/blog",
+    ...articles.filter((article) => article.status === "published").map((article) => `/blog/${article.slug}`),
     "/policies",
     ...publishedPolicies.map((policy) => `/policies/${policy.slug}`),
     ...(getValidCertificates().length > 0 ? ["/certificates"] : []),

@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { usePathname } from "next/navigation"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Menu, MessageCircle, X } from "lucide-react"
@@ -9,7 +10,20 @@ import { trackClickWhatsApp } from "@/lib/track"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
   const whatsappUrl = `https://wa.me/${site.phone.replace(/\D/g, "")}`
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/"
+    return pathname === href || pathname.startsWith(`${href}/`)
+  }
+  const linkClass = (href: string) =>
+    `text-[15px] font-medium transition-colors ${
+      isActive(href) ? "text-[#246748]" : "text-[#11194d] hover:text-[#246748]"
+    }`
+  const mobileLinkClass = (href: string) =>
+    `block rounded-md px-3 py-2.5 text-sm font-medium ${
+      isActive(href) ? "bg-green-50 text-[#246748]" : "text-[#11194d] hover:bg-slate-50"
+    }`
 
   return (
     <nav aria-label="Main navigation" className="print-hidden fixed inset-x-0 top-0 z-50 border-b border-slate-100 bg-white">
@@ -34,7 +48,7 @@ export function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden items-center lg:flex">
             <div className="flex items-center gap-5 xl:gap-7">
-              <a href="/" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
+              <a href="/" className={linkClass("/")}>
                 Home
               </a>
               <a href="/#about" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
@@ -45,6 +59,9 @@ export function Navigation() {
               </a>
               <a href="/projects" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Projects
+              </a>
+              <a href="/blog" className={linkClass("/blog")}>
+                Blog
               </a>
               <a href="/#testimonials" className="text-[15px] font-medium text-[#11194d] transition-colors hover:text-[#246748]">
                 Testimonials
@@ -83,7 +100,7 @@ export function Navigation() {
         {isOpen && (
           <div className="border-t border-slate-100 pb-4 pt-3 lg:hidden">
             <div className="space-y-1">
-              <a href="/" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
+              <a href="/" className={mobileLinkClass("/")} onClick={() => setIsOpen(false)}>
                 Home
               </a>
               <a href="/#about" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
@@ -92,8 +109,11 @@ export function Navigation() {
               <a href="/services" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Services
               </a>
-              <a href="/projects" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
+              <a href="/projects" className={mobileLinkClass("/projects")} onClick={() => setIsOpen(false)}>
                 Projects
+              </a>
+              <a href="/blog" className={mobileLinkClass("/blog")} onClick={() => setIsOpen(false)}>
+                Blog
               </a>
               <a href="/#testimonials" className="block rounded-md px-3 py-2.5 text-sm font-medium text-[#11194d] hover:bg-slate-50" onClick={() => setIsOpen(false)}>
                 Testimonials

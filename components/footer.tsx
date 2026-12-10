@@ -19,6 +19,7 @@ export function Footer() {
   const companyLinks = [
     { label: "About Us", href: "/#about" },
     { label: "Our Projects", href: "/projects" },
+    { label: "Construction Blog", href: "/blog" },
     { label: "Contact Us", href: "/contact" },
     ...(policies.some((policy) => policy.published)
       ? [{ label: "Policies & Procedures", href: "/policies" }]
